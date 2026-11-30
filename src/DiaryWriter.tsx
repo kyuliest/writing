@@ -266,7 +266,8 @@ function ChoiceGrid({
   onPick: (id: string) => void
 }) {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+    // 4개면 2×2로 놓아 마지막 줄에 하나만 남지 않게 한다.
+    <div className={`grid grid-cols-2 gap-4 ${list.length === 4 ? '' : 'sm:grid-cols-3'}`}>
       {list.map((c) => (
         <button
           key={c.id}

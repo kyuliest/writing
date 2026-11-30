@@ -13,12 +13,10 @@ export type Choice = {
 }
 
 export const WHEN: Choice[] = [
-  { id: 'morning', label: '아침', phrase: '아침에', icon: '🌅' },
+  { id: 'morning-activity', label: '아침 활동', phrase: '아침 활동 시간에', icon: '🌅' },
   { id: 'class', label: '수업 시간', phrase: '수업 시간에', icon: '📚' },
   { id: 'break', label: '쉬는 시간', phrase: '쉬는 시간에', icon: '🔔' },
   { id: 'lunch', label: '점심시간', phrase: '점심시간에', icon: '🍚' },
-  { id: 'after', label: '학교 끝나고', phrase: '학교 끝나고', icon: '🎒' },
-  { id: 'evening', label: '저녁', phrase: '저녁에', icon: '🌙' },
 ]
 
 export const WHERE: Choice[] = [
