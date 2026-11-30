@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+/* 앱 전체에서 쓰는 색과 글꼴은 여기에 이름을 붙여 둔다. 예: bg-brand, text-brand */
+/* static: 표정 그림(Face.tsx)이 var(--color-mood-…)로 색을 읽으므로 늘 만들어 둔다. */
+@theme static {
+  --color-brand: #2f8f5b;
+  --color-paper: #f4f7ef;
+
+  /* 무드미터 네 가지 색과, 같은 색의 연한 바탕 */
+  --color-mood-red: #f47171;
+  --color-mood-red-soft: #fde4e4;
+  --color-mood-yellow: #ffd65a;
+  --color-mood-yellow-soft: #fff5d1;
+  --color-mood-blue: #78a9f0;
+  --color-mood-blue-soft: #e3edfc;
+  --color-mood-green: #8fd28a;
+  --color-mood-green-soft: #e4f5e2;
+
+  --font-sans: system-ui, 'Segoe UI', 'Malgun Gothic', sans-serif;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: #0f172a;
+}
