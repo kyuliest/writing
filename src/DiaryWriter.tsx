@@ -20,6 +20,8 @@ type Props = {
   existing?: Entry
   onDone: (entry: Entry) => void
   onCancel: () => void
+  /** 서버에 저장하는 동안 true. 「완성」을 두 번 누르지 않게 막는다. */
+  saving: boolean
   error: string
 }
 
@@ -44,7 +46,15 @@ function draftFrom(entry?: Entry): Draft {
 }
 
 /** 겪은 일 쓰기. 한 화면에 질문 하나씩 묻고, 마지막에 이어 붙인 문장을 보여 준다. */
-export default function DiaryWriter({ number, date, existing, onDone, onCancel, error }: Props) {
+export default function DiaryWriter({
+  number,
+  date,
+  existing,
+  onDone,
+  onCancel,
+  saving,
+  error,
+}: Props) {
   const [stepIndex, setStepIndex] = useState(0)
   const [draft, setDraft] = useState<Draft>(() => draftFrom(existing))
   const step = STEPS[stepIndex]
@@ -226,9 +236,10 @@ export default function DiaryWriter({ number, date, existing, onDone, onCancel, 
           <button
             type="button"
             onClick={finish}
-            className="bg-brand rounded-xl px-8 py-3 text-xl font-bold text-white"
+            disabled={saving}
+            className="bg-brand rounded-xl px-8 py-3 text-xl font-bold text-white disabled:opacity-50"
           >
-            완성
+            {saving ? '저장하는 중' : '완성'}
           </button>
         ) : (
           <button

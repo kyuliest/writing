@@ -2,17 +2,26 @@ import { useState } from 'react'
 import { MOODS, type Entry } from './diary.ts'
 import { WEEKDAYS, koreanDate, toISO, todayISO } from './dates.ts'
 import Face from './Face.tsx'
-import { entryKey, type Entries } from './storage.ts'
+import type { Entries, LoadState } from './App.tsx'
 
 type Props = {
   number: number
   entries: Entries
+  loadState: LoadState
+  onReload: () => void
   onWrite: (date: string) => void
   onChangeNumber: () => void
 }
 
 /** 내 마음 달력. 일기를 쓴 날에는 그날 고른 색의 표정이 나온다. */
-export default function CalendarView({ number, entries, onWrite, onChangeNumber }: Props) {
+export default function CalendarView({
+  number,
+  entries,
+  loadState,
+  onReload,
+  onWrite,
+  onChangeNumber,
+}: Props) {
   const now = new Date()
   const today = todayISO()
   const [month, setMonth] = useState({ y: now.getFullYear(), m: now.getMonth() })
@@ -32,7 +41,7 @@ export default function CalendarView({ number, entries, onWrite, onChangeNumber 
   }
 
   function openDay(date: string) {
-    const entry = entries[entryKey(number, date)]
+    const entry = entries[date]
     if (entry) setOpened(entry)
     else onWrite(date)
   }
@@ -86,14 +95,14 @@ export default function CalendarView({ number, entries, onWrite, onChangeNumber 
           {cells.map((day, i) => {
             if (day === null) return <div key={`blank-${i}`} />
             const date = toISO(new Date(month.y, month.m, day))
-            const entry = entries[entryKey(number, date)]
+            const entry = entries[date]
             const isFuture = date > today
             const isToday = date === today
             return (
               <button
                 key={date}
                 type="button"
-                disabled={isFuture}
+                disabled={isFuture || loadState !== 'ready'}
                 onClick={() => openDay(date)}
                 aria-label={`${koreanDate(date)}${entry ? `, ${entry.word}` : ', 아직 안 씀'}`}
                 className="flex flex-col items-center gap-1 rounded-2xl py-1 hover:bg-slate-50 disabled:opacity-30"
@@ -114,7 +123,27 @@ export default function CalendarView({ number, entries, onWrite, onChangeNumber 
         </div>
       </section>
 
-      <p className="text-center text-xl text-slate-600">쓰고 싶은 날을 눌러 주세요.</p>
+      {loadState === 'error' ? (
+        <div
+          role="alert"
+          className="flex flex-col items-center gap-3 rounded-2xl bg-rose-100 p-4 text-center"
+        >
+          <p className="text-xl text-rose-800">
+            일기를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.
+          </p>
+          <button
+            type="button"
+            onClick={onReload}
+            className="bg-brand rounded-xl px-6 py-3 text-xl font-semibold text-white"
+          >
+            다시 불러오기
+          </button>
+        </div>
+      ) : (
+        <p className="text-center text-xl text-slate-600">
+          {loadState === 'loading' ? '불러오는 중입니다.' : '쓰고 싶은 날을 눌러 주세요.'}
+        </p>
+      )}
 
       {opened && (
         <div

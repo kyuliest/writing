@@ -1,32 +1,22 @@
-import type { Entry } from './diary.ts'
-
 /**
- * 지금은 이 브라우저 안(localStorage)에만 저장한다.
- * 다른 기기와 나누거나 교사가 반 전체를 모아 보려면 Supabase로 옮겨야 한다(PLANNING.md 참고).
+ * 이 태블릿에 반 코드만 기억해 둔다. 일기는 Supabase에 저장한다(src/server.ts).
+ * 선생님이 태블릿마다 처음 한 번 넣으면, 다음부터는 묻지 않는다.
  */
-const KEY = 'writing.entries.v1'
+const KEY = 'writing.classCode.v1'
 
-export type Entries = Record<string, Entry>
-
-export function entryKey(number: number, date: string) {
-  return `${number}|${date}`
-}
-
-export function loadEntries(): Entries {
+export function loadClassCode() {
   try {
-    const raw = localStorage.getItem(KEY)
-    return raw ? (JSON.parse(raw) as Entries) : {}
+    return localStorage.getItem(KEY) ?? ''
   } catch {
-    return {}
+    return ''
   }
 }
 
-/** 저장에 실패하면 false를 돌려준다. */
-export function saveEntries(entries: Entries) {
+export function saveClassCode(code: string) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(entries))
-    return true
+    if (code) localStorage.setItem(KEY, code)
+    else localStorage.removeItem(KEY)
   } catch {
-    return false
+    // 저장하지 못해도 이번에 연 동안은 쓸 수 있다.
   }
 }
