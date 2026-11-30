@@ -10,6 +10,14 @@ export type Choice = {
   /** 문장에 들어갈 때의 말(조사까지 붙임) */
   phrase: string
   icon: string
+  /** 있으면 이 버튼을 누른 뒤 바로 넘어가지 않고, 이 안내와 함께 직접 쓰는 칸을 보여 준다. */
+  ask?: string
+}
+
+/** 한글 마지막 글자에 받침이 있는지 */
+function hasBatchim(text: string) {
+  const code = text.charCodeAt(text.length - 1) - 0xac00
+  return code >= 0 && code <= 11171 && code % 28 !== 0
 }
 
 export const WHEN: Choice[] = [
@@ -30,12 +38,9 @@ export const WHERE: Choice[] = [
   { id: 'welfare', label: '복지실', phrase: '복지실에서', icon: '🧸' },
   { id: 'gym', label: '체육관', phrase: '체육관에서', icon: '🏀' },
   { id: 'playground', label: '운동장', phrase: '운동장에서', icon: '⚽' },
-  // 「기타」는 아이가 장소를 직접 쓴다(whereText). phrase는 buildSentence에서 만든다.
-  { id: OTHER_PLACE, label: '기타', phrase: '', icon: '✏️' },
+  // 「기타」는 아이가 장소를 직접 쓴다(whereText). 문장에 들어갈 말은 placePhrase가 만든다.
+  { id: OTHER_PLACE, label: '기타', phrase: '', icon: '✏️', ask: '어디였는지 써 주세요.' },
 ]
-
-/** 「기타」 장소에 직접 쓸 수 있는 칸 수(10칸 공책 한 줄) */
-export const WHERE_TEXT_MAX = 10
 
 /** 아이가 쓴 장소에 「에서」를 붙인다. 이미 「에서」로 끝나면 그대로 둔다. */
 function placePhrase(text: string) {
@@ -44,14 +49,25 @@ function placePhrase(text: string) {
   return t.endsWith('에서') ? t : `${t}에서`
 }
 
+export const FRIEND = 'friend'
+
 export const WHO: Choice[] = [
   { id: 'alone', label: '혼자', phrase: '혼자', icon: '🙋' },
-  { id: 'friend', label: '친구', phrase: '친구랑', icon: '🧒' },
-  { id: 'family', label: '가족', phrase: '가족이랑', icon: '👨‍👩‍👧' },
-  { id: 'sibling', label: '형제', phrase: '형제랑', icon: '👫' },
+  // 「친구」는 아이가 친구 이름을 직접 쓴다(whoText). 문장에 들어갈 말은 friendPhrase가 만든다.
+  { id: FRIEND, label: '친구', phrase: '', icon: '🧒', ask: '친구 이름을 써 주세요.' },
   { id: 'teacher', label: '선생님', phrase: '선생님이랑', icon: '🧑‍🏫' },
-  { id: 'pet', label: '반려동물', phrase: '반려동물이랑', icon: '🐶' },
 ]
+
+/**
+ * 아이가 쓴 친구 이름에 「랑/이랑」을 붙인다. 받침이 있으면 「이랑」(민준 → 민준이랑), 없으면 「랑」(서아 → 서아랑).
+ * 이미 「랑」「하고」「와」「과」로 끝나면 그대로 둔다.
+ */
+function friendPhrase(text: string) {
+  const t = text.trim()
+  if (!t) return ''
+  if (/(랑|하고|와|과)$/.test(t)) return t
+  return hasBatchim(t) ? `${t}이랑` : `${t}랑`
+}
 
 export type MoodColor = 'red' | 'yellow' | 'blue' | 'green'
 
@@ -141,6 +157,8 @@ export type Entry = {
   /** 「기타」를 고르고 아이가 직접 쓴 장소. 다른 장소를 고르면 빈칸. */
   whereText: string
   who: string
+  /** 「친구」를 고르고 아이가 직접 쓴 친구 이름. 다른 것을 고르면 빈칸. */
+  whoText: string
   what: string
   color: MoodColor
   word: string
@@ -155,6 +173,7 @@ export type Draft = {
   where?: string
   whereText: string
   who?: string
+  whoText: string
   what: string
   color?: MoodColor
   word?: string
@@ -163,6 +182,12 @@ export type Draft = {
 
 export function findChoice(list: Choice[], id?: string) {
   return list.find((c) => c.id === id)
+}
+
+/** 고른 것이 직접 쓰는 버튼이면, 쓴 글이 있어야 다 고른 것이다. */
+export function choiceDone(list: Choice[], id: string | undefined, text: string) {
+  if (!id) return false
+  return !findChoice(list, id)?.ask || text.trim().length > 0
 }
 
 function findPast(color?: MoodColor, word?: string) {
@@ -180,9 +205,8 @@ function closeSentence(text: string) {
 export function buildSentence(d: Draft) {
   const place =
     d.where === OTHER_PLACE ? placePhrase(d.whereText) : findChoice(WHERE, d.where)?.phrase
-  const head = [findChoice(WHEN, d.when)?.phrase, place, findChoice(WHO, d.who)?.phrase]
-    .filter(Boolean)
-    .join(' ')
+  const company = d.who === FRIEND ? friendPhrase(d.whoText) : findChoice(WHO, d.who)?.phrase
+  const head = [findChoice(WHEN, d.when)?.phrase, place, company].filter(Boolean).join(' ')
   const first = closeSentence([head, d.what.trim()].filter(Boolean).join(' '))
   const past = findPast(d.color, d.word)
   const feel = past ? `정말 ${past}.` : ''
