@@ -29,7 +29,7 @@ type Props = {
   error: string
 }
 
-const STEPS = ['when', 'where', 'who', 'what', 'color', 'word', 'why', 'check'] as const
+const STEPS = ['when', 'where', 'who', 'what', 'more', 'color', 'word', 'why', 'check'] as const
 type Step = (typeof STEPS)[number]
 
 const QUESTIONS: Record<Step, string> = {
@@ -37,6 +37,7 @@ const QUESTIONS: Record<Step, string> = {
   where: '어디에서 있었던 일인가요?',
   who: '누구와 함께였나요?',
   what: '무슨 일이 있었나요?',
+  more: '또 기억에 남는 일은 무엇인가요?',
   color: '그때 마음은 무슨 색이었나요?',
   word: '어떤 마음이었나요?',
   why: '왜 그런 마음이 들었나요?',
@@ -44,8 +45,8 @@ const QUESTIONS: Record<Step, string> = {
 }
 
 function draftFrom(entry?: Entry): Draft {
-  if (!entry) return { what: '', why: '', whereText: '', whoText: '' }
-  const { when, where, whereText, who, whoText, what, color, word, why } = entry
+  if (!entry) return { what: '', more: '', why: '', whereText: '', whoText: '' }
+  const { when, where, whereText, who, whoText, what, more, color, word, why } = entry
   return {
     when,
     where,
@@ -53,6 +54,7 @@ function draftFrom(entry?: Entry): Draft {
     who,
     whoText: whoText ?? '',
     what,
+    more: more ?? '',
     color,
     word,
     why,
@@ -104,9 +106,15 @@ export default function DiaryWriter({
     (step === 'where' && placeDone) ||
     (step === 'who' && companyDone) ||
     (step === 'what' && draft.what.trim().length > 0) ||
+    step === 'more' ||
     (step === 'color' && !!draft.color) ||
     (step === 'word' && !!draft.word) ||
     step === 'why'
+
+  /** 「또 기억에 남는 일」과 「까닭」은 비워 두면 건너뛸 수 있다. */
+  const canSkip = (step === 'more' && !draft.more.trim()) || (step === 'why' && !draft.why.trim())
+
+  const past = draft.color && MOODS[draft.color].words.find((w) => w.word === draft.word)?.past
 
   function finish() {
     if (!draft.when || !draft.where || !draft.who || !draft.color || !draft.word) return
@@ -120,6 +128,7 @@ export default function DiaryWriter({
       who: draft.who,
       whoText: draft.who === FRIEND ? draft.whoText.trim() : '',
       what: draft.what.trim(),
+      more: draft.more.trim(),
       color: draft.color,
       word: draft.word,
       why: draft.why.trim(),
@@ -187,6 +196,15 @@ export default function DiaryWriter({
           />
         )}
 
+        {step === 'more' && (
+          <NotebookInput
+            label="또 기억에 남는 일을 쓰는 칸"
+            rows={3}
+            value={draft.more}
+            onChange={(more) => setDraft((d) => ({ ...d, more }))}
+          />
+        )}
+
         {step === 'color' && (
           <div className="grid grid-cols-2 gap-4">
             {MOOD_ORDER.map((c) => (
@@ -231,15 +249,16 @@ export default function DiaryWriter({
         )}
 
         {step === 'why' && (
+          // 「~해서 ○○했다」로 이어지도록, 아이는 앞부분만 쓰고 감정 말은 뒤에 붙여 보여 준다.
           <div className="flex flex-col gap-3">
-            <p className="text-2xl font-semibold">왜냐하면</p>
+            <p className="text-xl text-slate-500">예: 줄넘기를 열 번 넘어서</p>
             <NotebookInput
               label="왜 그런 마음이 들었는지 쓰는 칸"
               rows={2}
               value={draft.why}
               onChange={(why) => setDraft((d) => ({ ...d, why }))}
             />
-            <p className="text-2xl font-semibold">때문이에요.</p>
+            {past && <p className="text-right text-2xl font-semibold">{past}.</p>}
           </div>
         )}
 
@@ -294,7 +313,7 @@ export default function DiaryWriter({
             disabled={!canGoNext}
             className="bg-brand rounded-xl px-8 py-3 text-xl font-bold text-white disabled:opacity-30"
           >
-            {step === 'why' && !draft.why.trim() ? '건너뛰기' : '다음'}
+            {canSkip ? '건너뛰기' : '다음'}
           </button>
         )}
       </footer>

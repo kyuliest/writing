@@ -43,6 +43,8 @@ type Row = {
   /** supabase/2026-12-01-text-columns.sql을 실행하기 전에는 없다. */
   who_text?: string
   what: string
+  /** supabase/2026-12-01-text-columns.sql을 실행하기 전에는 없다. */
+  more_text?: string
   color: MoodColor
   word: string
   why: string
@@ -65,6 +67,7 @@ export async function listEntries(code: string, number: number) {
       who: r.who_id,
       whoText: r.who_text ?? '',
       what: r.what,
+      more: r.more_text ?? '',
       color: r.color,
       word: r.word,
       why: r.why,

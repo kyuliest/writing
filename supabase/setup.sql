@@ -25,6 +25,7 @@ create table if not exists public.entries (
   who_id text not null,
   who_text text not null default '' check (char_length(who_text) <= 10),
   what text not null check (char_length(what) between 1 and 30),
+  more_text text not null default '' check (char_length(more_text) <= 30),
   color text not null check (color in ('red', 'yellow', 'blue', 'green')),
   word text not null,
   why text not null default '' check (char_length(why) <= 20),
@@ -79,7 +80,7 @@ begin
   end if;
   insert into public.entries
     (number, date, when_id, where_id, where_text, who_id, who_text,
-     what, color, word, why, sentence, saved_at)
+     what, more_text, color, word, why, sentence, saved_at)
   values (
     (p_entry->>'number')::int,
     (p_entry->>'date')::date,
@@ -89,6 +90,7 @@ begin
     p_entry->>'who',
     coalesce(p_entry->>'whoText', ''),
     p_entry->>'what',
+    coalesce(p_entry->>'more', ''),
     p_entry->>'color',
     p_entry->>'word',
     coalesce(p_entry->>'why', ''),
@@ -102,6 +104,7 @@ begin
     who_id = excluded.who_id,
     who_text = excluded.who_text,
     what = excluded.what,
+    more_text = excluded.more_text,
     color = excluded.color,
     word = excluded.word,
     why = excluded.why,

@@ -160,8 +160,11 @@ export type Entry = {
   /** 「친구」를 고르고 아이가 직접 쓴 친구 이름. 다른 것을 고르면 빈칸. */
   whoText: string
   what: string
+  /** 「또 기억에 남는 일」. 건너뛰면 빈칸. */
+  more: string
   color: MoodColor
   word: string
+  /** 그런 마음이 든 까닭. 아이가 「~해서」 꼴로 쓴다. 건너뛰면 빈칸. */
   why: string
   /** 이어 붙여 완성한 문장 */
   sentence: string
@@ -175,6 +178,7 @@ export type Draft = {
   who?: string
   whoText: string
   what: string
+  more: string
   color?: MoodColor
   word?: string
   why: string
@@ -201,16 +205,21 @@ function closeSentence(text: string) {
   return /[.!?]$/.test(t) ? t : `${t}.`
 }
 
-/** 아이가 쓴 글은 그대로 두고, 고른 것에 맞춰 조사와 감정 문장만 덧붙인다. */
+/**
+ * 아이가 쓴 글은 그대로 두고, 고른 것에 맞춰 조사와 감정 문장만 덧붙인다.
+ * [언제] [어디서] [누구와] [무슨 일]. [또 기억에 남는 일]. [까닭] [감정 과거형].
+ * 예: 쉬는 시간에 운동장에서 친구랑 줄넘기를 했다. 친구가 박수를 쳐 줬다. 열 번 넘어서 뿌듯했다.
+ * 까닭을 건너뛰면 「정말 뿌듯했다.」로 맺는다.
+ */
 export function buildSentence(d: Draft) {
   const place =
     d.where === OTHER_PLACE ? placePhrase(d.whereText) : findChoice(WHERE, d.where)?.phrase
   const company = d.who === FRIEND ? friendPhrase(d.whoText) : findChoice(WHO, d.who)?.phrase
   const head = [findChoice(WHEN, d.when)?.phrase, place, company].filter(Boolean).join(' ')
   const first = closeSentence([head, d.what.trim()].filter(Boolean).join(' '))
+  const more = closeSentence(d.more)
   const past = findPast(d.color, d.word)
-  const feel = past ? `정말 ${past}.` : ''
   const why = d.why.trim().replace(/[.!?]$/, '')
-  const reason = why ? `왜냐하면 ${why} 때문이다.` : ''
-  return [first, feel, reason].filter(Boolean).join(' ')
+  const feel = !past ? '' : why ? `${why} ${past}.` : `정말 ${past}.`
+  return [first, more, feel].filter(Boolean).join(' ')
 }
