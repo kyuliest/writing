@@ -1,0 +1,48 @@
+-- 2026-12-01: 「어디서」에 「기타」를 고르고 아이가 직접 쓴 장소를 저장하는 칸 추가
+-- 이미 setup.sql을 실행한 Supabase에 한 번만 실행한다. (처음 만드는 곳은 setup.sql만 실행하면 된다.)
+-- Supabase 대시보드 → SQL Editor → 이 파일 내용을 모두 붙여 넣고 [Run].
+
+alter table public.entries
+  add column if not exists where_text text not null default ''
+  check (char_length(where_text) <= 10);
+
+-- 일기 한 편 저장하기(같은 번호·날짜면 덮어쓰기)
+create or replace function public.save_entry(p_code text, p_entry jsonb)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.check_class_code(p_code) then
+    raise exception 'wrong_class_code';
+  end if;
+  insert into public.entries
+    (number, date, when_id, where_id, where_text, who_id, what, color, word, why, sentence, saved_at)
+  values (
+    (p_entry->>'number')::int,
+    (p_entry->>'date')::date,
+    p_entry->>'when',
+    p_entry->>'where',
+    coalesce(p_entry->>'whereText', ''),
+    p_entry->>'who',
+    p_entry->>'what',
+    p_entry->>'color',
+    p_entry->>'word',
+    coalesce(p_entry->>'why', ''),
+    p_entry->>'sentence',
+    now()
+  )
+  on conflict (number, date) do update set
+    when_id = excluded.when_id,
+    where_id = excluded.where_id,
+    where_text = excluded.where_text,
+    who_id = excluded.who_id,
+    what = excluded.what,
+    color = excluded.color,
+    word = excluded.word,
+    why = excluded.why,
+    sentence = excluded.sentence,
+    saved_at = now();
+end;
+$$;

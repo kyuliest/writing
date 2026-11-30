@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {
   MOOD_ORDER,
   MOODS,
+  OTHER_PLACE,
   WHEN,
   WHERE,
   WHO,
@@ -40,9 +41,9 @@ const QUESTIONS: Record<Step, string> = {
 }
 
 function draftFrom(entry?: Entry): Draft {
-  if (!entry) return { what: '', why: '' }
-  const { when, where, who, what, color, word, why } = entry
-  return { when, where, who, what, color, word, why }
+  if (!entry) return { what: '', why: '', whereText: '' }
+  const { when, where, whereText, who, what, color, word, why } = entry
+  return { when, where, whereText: whereText ?? '', who, what, color, word, why }
 }
 
 /** 겪은 일 쓰기. 한 화면에 질문 하나씩 묻고, 마지막에 이어 붙인 문장을 보여 준다. */
@@ -68,9 +69,21 @@ export default function DiaryWriter({
     next()
   }
 
+  /** 「기타」는 장소를 직접 써야 하니 바로 넘어가지 않는다. */
+  function pickPlace(id: string) {
+    if (id === OTHER_PLACE) setDraft((d) => ({ ...d, where: id }))
+    else {
+      setDraft((d) => ({ ...d, where: id, whereText: '' }))
+      next()
+    }
+  }
+
+  const placeDone =
+    !!draft.where && (draft.where !== OTHER_PLACE || draft.whereText.trim().length > 0)
+
   const canGoNext =
     (step === 'when' && !!draft.when) ||
-    (step === 'where' && !!draft.where) ||
+    (step === 'where' && placeDone) ||
     (step === 'who' && !!draft.who) ||
     (step === 'what' && draft.what.trim().length > 0) ||
     (step === 'color' && !!draft.color) ||
@@ -78,12 +91,14 @@ export default function DiaryWriter({
     step === 'why'
 
   function finish() {
-    if (!draft.when || !draft.where || !draft.who || !draft.color || !draft.word) return
+    if (!draft.when || !draft.where || !placeDone || !draft.who || !draft.color || !draft.word)
+      return
     onDone({
       date,
       number,
       when: draft.when,
       where: draft.where,
+      whereText: draft.where === OTHER_PLACE ? draft.whereText.trim() : '',
       who: draft.who,
       what: draft.what.trim(),
       color: draft.color,
@@ -126,7 +141,20 @@ export default function DiaryWriter({
           <ChoiceGrid list={WHEN} selected={draft.when} onPick={(id) => pick('when', id)} />
         )}
         {step === 'where' && (
-          <ChoiceGrid list={WHERE} selected={draft.where} onPick={(id) => pick('where', id)} />
+          <div className="flex flex-col gap-4">
+            <ChoiceGrid list={WHERE} selected={draft.where} onPick={pickPlace} />
+            {draft.where === OTHER_PLACE && (
+              <div className="flex flex-col gap-3">
+                <p className="text-2xl font-semibold">어디였는지 써 주세요.</p>
+                <NotebookInput
+                  label="어디였는지 쓰는 칸"
+                  rows={1}
+                  value={draft.whereText}
+                  onChange={(whereText) => setDraft((d) => ({ ...d, whereText }))}
+                />
+              </div>
+            )}
+          </div>
         )}
         {step === 'who' && (
           <ChoiceGrid list={WHO} selected={draft.who} onPick={(id) => pick('who', id)} />

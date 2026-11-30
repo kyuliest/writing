@@ -21,6 +21,7 @@ create table if not exists public.entries (
   date date not null,
   when_id text not null,
   where_id text not null,
+  where_text text not null default '' check (char_length(where_text) <= 10),
   who_id text not null,
   what text not null check (char_length(what) between 1 and 30),
   color text not null check (color in ('red', 'yellow', 'blue', 'green')),
@@ -76,12 +77,13 @@ begin
     raise exception 'wrong_class_code';
   end if;
   insert into public.entries
-    (number, date, when_id, where_id, who_id, what, color, word, why, sentence, saved_at)
+    (number, date, when_id, where_id, where_text, who_id, what, color, word, why, sentence, saved_at)
   values (
     (p_entry->>'number')::int,
     (p_entry->>'date')::date,
     p_entry->>'when',
     p_entry->>'where',
+    coalesce(p_entry->>'whereText', ''),
     p_entry->>'who',
     p_entry->>'what',
     p_entry->>'color',
@@ -93,6 +95,7 @@ begin
   on conflict (number, date) do update set
     when_id = excluded.when_id,
     where_id = excluded.where_id,
+    where_text = excluded.where_text,
     who_id = excluded.who_id,
     what = excluded.what,
     color = excluded.color,

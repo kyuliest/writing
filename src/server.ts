@@ -37,6 +37,8 @@ type Row = {
   date: string
   when_id: string
   where_id: string
+  /** supabase/2026-12-01-where-text.sql을 실행하기 전에는 없다. */
+  where_text?: string
   who_id: string
   what: string
   color: MoodColor
@@ -57,6 +59,7 @@ export async function listEntries(code: string, number: number) {
       number: r.number,
       when: r.when_id,
       where: r.where_id,
+      whereText: r.where_text ?? '',
       who: r.who_id,
       what: r.what,
       color: r.color,

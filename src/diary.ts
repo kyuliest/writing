@@ -19,14 +19,30 @@ export const WHEN: Choice[] = [
   { id: 'lunch', label: '점심시간', phrase: '점심시간에', icon: '🍚' },
 ]
 
+export const OTHER_PLACE = 'other'
+
 export const WHERE: Choice[] = [
   { id: 'classroom', label: '교실', phrase: '교실에서', icon: '🏫' },
-  { id: 'playground', label: '운동장', phrase: '운동장에서', icon: '⚽' },
+  { id: 'hallway', label: '복도', phrase: '복도에서', icon: '🚶' },
+  { id: 'restroom', label: '화장실', phrase: '화장실에서', icon: '🚻' },
+  { id: 'cafeteria', label: '급식실', phrase: '급식실에서', icon: '🍱' },
   { id: 'library', label: '도서관', phrase: '도서관에서', icon: '📖' },
-  { id: 'park', label: '놀이터', phrase: '놀이터에서', icon: '🛝' },
-  { id: 'home', label: '집', phrase: '집에서', icon: '🏠' },
-  { id: 'outside', label: '밖', phrase: '밖에서', icon: '🌳' },
+  { id: 'welfare', label: '복지실', phrase: '복지실에서', icon: '🧸' },
+  { id: 'gym', label: '체육관', phrase: '체육관에서', icon: '🏀' },
+  { id: 'playground', label: '운동장', phrase: '운동장에서', icon: '⚽' },
+  // 「기타」는 아이가 장소를 직접 쓴다(whereText). phrase는 buildSentence에서 만든다.
+  { id: OTHER_PLACE, label: '기타', phrase: '', icon: '✏️' },
 ]
+
+/** 「기타」 장소에 직접 쓸 수 있는 칸 수(10칸 공책 한 줄) */
+export const WHERE_TEXT_MAX = 10
+
+/** 아이가 쓴 장소에 「에서」를 붙인다. 이미 「에서」로 끝나면 그대로 둔다. */
+function placePhrase(text: string) {
+  const t = text.trim()
+  if (!t) return ''
+  return t.endsWith('에서') ? t : `${t}에서`
+}
 
 export const WHO: Choice[] = [
   { id: 'alone', label: '혼자', phrase: '혼자', icon: '🙋' },
@@ -122,6 +138,8 @@ export type Entry = {
   number: number
   when: string
   where: string
+  /** 「기타」를 고르고 아이가 직접 쓴 장소. 다른 장소를 고르면 빈칸. */
+  whereText: string
   who: string
   what: string
   color: MoodColor
@@ -135,6 +153,7 @@ export type Entry = {
 export type Draft = {
   when?: string
   where?: string
+  whereText: string
   who?: string
   what: string
   color?: MoodColor
@@ -159,8 +178,9 @@ function closeSentence(text: string) {
 
 /** 아이가 쓴 글은 그대로 두고, 고른 것에 맞춰 조사와 감정 문장만 덧붙인다. */
 export function buildSentence(d: Draft) {
-  const head = [findChoice(WHEN, d.when), findChoice(WHERE, d.where), findChoice(WHO, d.who)]
-    .map((c) => c?.phrase)
+  const place =
+    d.where === OTHER_PLACE ? placePhrase(d.whereText) : findChoice(WHERE, d.where)?.phrase
+  const head = [findChoice(WHEN, d.when)?.phrase, place, findChoice(WHO, d.who)?.phrase]
     .filter(Boolean)
     .join(' ')
   const first = closeSentence([head, d.what.trim()].filter(Boolean).join(' '))
