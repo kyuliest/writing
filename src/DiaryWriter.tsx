@@ -239,8 +239,9 @@ export default function DiaryWriter({
                     next()
                   }}
                   aria-pressed={draft.word === w.word}
-                  className={`rounded-2xl bg-white px-4 py-4 text-2xl font-bold shadow-sm ${draft.word === w.word ? 'ring-brand ring-4' : ''}`}
+                  className={`flex items-center justify-center gap-3 rounded-2xl bg-white px-4 py-2 text-2xl font-bold shadow-sm ${draft.word === w.word ? 'ring-brand ring-4' : ''}`}
                 >
+                  <Face color={draft.color!} word={w.word} size={56} />
                   {w.word}
                 </button>
               ))}
@@ -265,7 +266,7 @@ export default function DiaryWriter({
         {step === 'check' && draft.color && (
           <div className={`rounded-3xl p-6 ${MOODS[draft.color].soft}`}>
             <div className="flex items-center gap-4">
-              <Face color={draft.color} size={80} />
+              <Face color={draft.color} word={draft.word} size={80} />
               <p className="text-2xl font-bold">{draft.word}</p>
             </div>
             <p className="mt-5 rounded-2xl bg-white p-5 text-3xl leading-relaxed break-keep">

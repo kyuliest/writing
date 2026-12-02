@@ -108,7 +108,7 @@ export default function CalendarView({
                 className="flex items-center justify-center gap-2 rounded-2xl py-1 hover:bg-slate-50 disabled:opacity-30"
               >
                 {entry ? (
-                  <Face color={entry.color} size={52} />
+                  <Face color={entry.color} word={entry.word} size={52} />
                 ) : (
                   <span className="block h-[52px] w-[52px] rounded-full border-2 border-dashed border-slate-300 bg-slate-50" />
                 )}
@@ -154,7 +154,7 @@ export default function CalendarView({
         >
           <div className={`w-full max-w-xl rounded-3xl p-6 shadow-xl ${MOODS[opened.color].soft}`}>
             <div className="flex items-center gap-4">
-              <Face color={opened.color} size={72} />
+              <Face color={opened.color} word={opened.word} size={72} />
               <div>
                 <p className="text-xl text-slate-600">{koreanDate(opened.date)}</p>
                 <p className="text-2xl font-bold">{opened.word}</p>
