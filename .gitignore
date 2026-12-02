@@ -29,3 +29,6 @@ dist-ssr
 
 # GitHub Desktop이 만든 별도 저장소 폴더(선생님 요청으로 그대로 둠, 올리지 않음)
 writing/
+
+# 손글씨 인식 파일(빌드할 때 node_modules에서 복사함)
+public/tesseract/
