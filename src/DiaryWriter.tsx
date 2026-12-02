@@ -229,7 +229,7 @@ export default function DiaryWriter({
 
         {step === 'word' && draft.color && (
           <div className={`rounded-3xl p-5 ${MOODS[draft.color].soft}`}>
-            <div className="grid grid-cols-6 gap-4">
+            <div className="mx-auto grid max-w-4xl grid-cols-3 gap-3">
               {MOODS[draft.color].words.map((w) => (
                 <button
                   key={w.word}
@@ -239,7 +239,7 @@ export default function DiaryWriter({
                     next()
                   }}
                   aria-pressed={draft.word === w.word}
-                  className={`rounded-2xl bg-white px-4 py-6 text-2xl font-bold shadow-sm ${draft.word === w.word ? 'ring-brand ring-4' : ''}`}
+                  className={`rounded-2xl bg-white px-4 py-4 text-2xl font-bold shadow-sm ${draft.word === w.word ? 'ring-brand ring-4' : ''}`}
                 >
                   {w.word}
                 </button>
