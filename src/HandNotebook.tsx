@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { prepareRecognizer, recognizeStrokes, type Stroke } from './handwriting.ts'
-import { COLS, toCells, toText, usedCells, type NotebookProps } from './notebookCells.ts'
+import {
+  COLS,
+  cellStyle,
+  gridStyle,
+  toCells,
+  toText,
+  usedCells,
+  type NotebookProps,
+} from './notebookCells.ts'
 
 /** 펜을 떼고 이만큼 기다렸다가 그 칸을 읽는다(받침까지 쓸 시간). */
 const WAIT_MS = 900
@@ -13,7 +21,7 @@ type Ready = 'loading' | 'ready' | 'error'
  * - 비워 둔 칸은 띄어쓰기.
  * - 잘못 읽었으면 그 칸에 다시 쓰거나, 아래의 다른 글자를 누른다.
  */
-export default function HandNotebook({ value, onChange, rows, label }: NotebookProps) {
+export default function HandNotebook({ value, onChange, rows, label, cellSize }: NotebookProps) {
   const max = rows * COLS
   const [cells, setCells] = useState(() => toCells(value, max))
   const cellsRef = useRef(cells)
@@ -90,12 +98,14 @@ export default function HandNotebook({ value, onChange, rows, label }: NotebookP
       <div
         role="group"
         aria-label={label}
-        className="grid w-fit touch-none grid-cols-[repeat(10,1cm)] border-t-2 border-l-2 border-emerald-700/60 bg-white select-none"
+        style={gridStyle(cellSize)}
+        className="grid w-fit touch-none border-t-2 border-l-2 border-emerald-700/60 bg-white select-none"
       >
         {cells.map((c, i) => (
           <HandCell
             key={i}
             char={c}
+            size={cellSize}
             label={`${label} ${i + 1}번째 칸`}
             reading={reading.includes(i)}
             selected={selected === i}
@@ -152,6 +162,8 @@ export default function HandNotebook({ value, onChange, rows, label }: NotebookP
 
 type CellProps = {
   char: string
+  /** 칸 한 변의 길이(px) */
+  size: number
   label: string
   reading: boolean
   selected: boolean
@@ -162,7 +174,16 @@ type CellProps = {
 }
 
 /** 손글씨 칸 하나. 획을 모았다가 펜을 뗀 뒤 잠시 쉬면 onInk로 넘긴다. */
-function HandCell({ char, label, reading, selected, clearSignal, onStart, onInk }: CellProps) {
+function HandCell({
+  char,
+  size,
+  label,
+  reading,
+  selected,
+  clearSignal,
+  onStart,
+  onInk,
+}: CellProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const strokes = useRef<Stroke[]>([])
   const drawing = useRef(false)
@@ -249,12 +270,13 @@ function HandCell({ char, label, reading, selected, clearSignal, onStart, onInk 
 
   return (
     <div
-      className={`relative size-[1cm] border-r-2 border-b-2 border-emerald-700/60 ${selected ? 'bg-brand/10' : ''}`}
+      style={cellStyle(size)}
+      className={`relative border-r-2 border-b-2 border-emerald-700/60 ${selected ? 'bg-brand/10' : ''}`}
     >
       {!hasInk && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 grid place-items-center text-2xl"
+          className="pointer-events-none absolute inset-0 grid place-items-center"
         >
           {char}
         </span>

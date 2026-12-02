@@ -250,15 +250,15 @@ export default function DiaryWriter({
 
         {step === 'why' && (
           // 「~해서 ○○했다」로 이어지도록, 아이는 앞부분만 쓰고 감정 말은 뒤에 붙여 보여 준다.
-          <div className="mx-auto flex w-fit flex-col gap-3">
-            <p className="text-xl text-slate-500">예: 줄넘기를 열 번 넘어서</p>
+          <div className="flex min-h-0 flex-1 flex-col gap-2">
+            <p className="text-center text-xl text-slate-500">예: 줄넘기를 열 번 넘어서</p>
             <NotebookInput
               label="왜 그런 마음이 들었는지 쓰는 칸"
               rows={2}
               value={draft.why}
               onChange={(why) => setDraft((d) => ({ ...d, why }))}
             />
-            {past && <p className="text-right text-2xl font-semibold">{past}.</p>}
+            {past && <p className="text-center text-2xl font-semibold">… {past}.</p>}
           </div>
         )}
 
@@ -275,10 +275,11 @@ export default function DiaryWriter({
         )}
       </section>
 
+      {/* 높이를 두 줄로 고정해, 글이 길어져도 공책 칸 크기가 바뀌지 않게 한다. 넘치면 앞부분을 줄인다. */}
       {step !== 'check' && sentence && (
-        <p className="rounded-2xl bg-white p-4 text-xl leading-relaxed break-keep text-slate-600">
+        <p className="h-[6.25rem] shrink-0 overflow-hidden rounded-2xl bg-white p-4 text-xl leading-relaxed break-keep text-slate-600">
           <span className="mr-2 font-semibold text-slate-800">지금까지 쓴 글</span>
-          {sentence}
+          {sentence.length > SOFAR_MAX ? `…${sentence.slice(-SOFAR_MAX)}` : sentence}
         </p>
       )}
 
@@ -328,27 +329,33 @@ const COLS_BY_COUNT: Record<number, string> = {
   9: 'grid-cols-5',
 }
 
+/** 「지금까지 쓴 글」에 두 줄로 보여 줄 수 있는 글자 수 */
+const SOFAR_MAX = 85
+
 function ChoiceGrid({
   list,
   selected,
   onPick,
+  compact = false,
 }: {
   list: Choice[]
   selected?: string
   onPick: (id: string) => void
+  /** 직접 쓰는 칸이 열렸을 때 버튼을 낮게 줄여 공책 자리를 넓힌다. */
+  compact?: boolean
 }) {
   return (
     // 가로 화면 기준: 3개·4개는 한 줄, 9개는 5개씩 두 줄.
-    <div className={`grid gap-4 ${COLS_BY_COUNT[list.length] ?? 'grid-cols-3'}`}>
+    <div className={`grid gap-3 ${COLS_BY_COUNT[list.length] ?? 'grid-cols-3'}`}>
       {list.map((c) => (
         <button
           key={c.id}
           type="button"
           onClick={() => onPick(c.id)}
           aria-pressed={selected === c.id}
-          className={`flex flex-col items-center gap-2 rounded-3xl border-2 bg-white px-4 py-3 shadow-sm ${selected === c.id ? 'border-brand ring-brand/40 ring-4' : 'border-slate-200'}`}
+          className={`flex items-center justify-center gap-2 rounded-3xl border-2 bg-white px-4 shadow-sm ${compact ? 'py-1' : 'flex-col py-3'} ${selected === c.id ? 'border-brand ring-brand/40 ring-4' : 'border-slate-200'}`}
         >
-          <span className="text-5xl" aria-hidden="true">
+          <span className={compact ? 'text-3xl' : 'text-5xl'} aria-hidden="true">
             {c.icon}
           </span>
           <span className="text-2xl font-bold">{c.label}</span>
@@ -374,11 +381,11 @@ function WriteInChoice({
 }) {
   const ask = findChoice(list, selected)?.ask
   return (
-    <div className="flex flex-col gap-4">
-      <ChoiceGrid list={list} selected={selected} onPick={onPick} />
+    <div className="flex min-h-0 flex-1 flex-col justify-center gap-4">
+      <ChoiceGrid list={list} selected={selected} onPick={onPick} compact={!!ask} />
       {ask && (
         // 가로 화면에서는 안내와 공책을 한 줄에 놓아 세로 공간을 아낀다.
-        <div className="flex items-start justify-center gap-6">
+        <div className="flex min-h-0 flex-1 gap-6">
           <p className="shrink-0 pt-1 text-2xl font-semibold">{ask}</p>
           <NotebookInput label={ask} rows={1} value={text} onChange={onText} />
         </div>

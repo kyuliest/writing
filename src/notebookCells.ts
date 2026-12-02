@@ -7,6 +7,18 @@ export type NotebookProps = {
   onChange: (v: string) => void
   rows: number
   label: string
+  /** 칸 한 변의 길이(px, 1280×720 가로 틀 기준). 화면마다 남는 자리에 맞춰 크게 정한다. */
+  cellSize: number
+}
+
+/** 칸 크기에 맞춘 공책 격자 모양 */
+export function gridStyle(cellSize: number) {
+  return { gridTemplateColumns: `repeat(${COLS}, ${cellSize}px)` }
+}
+
+/** 칸 하나의 크기와 글자 크기 */
+export function cellStyle(cellSize: number) {
+  return { width: cellSize, height: cellSize, fontSize: Math.round(cellSize * 0.6) }
 }
 
 /** 글을 칸으로 나눈다. 띄어쓰기는 빈칸이 된다. */

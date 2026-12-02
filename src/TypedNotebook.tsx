@@ -1,5 +1,13 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { COLS, toCells, toText, usedCells, type NotebookProps } from './notebookCells.ts'
+import {
+  COLS,
+  cellStyle,
+  gridStyle,
+  toCells,
+  toText,
+  usedCells,
+  type NotebookProps,
+} from './notebookCells.ts'
 
 /**
  * 키보드로 쓰는 10칸 공책. 칸마다 한 글자씩 들어간다.
@@ -9,7 +17,7 @@ import { COLS, toCells, toText, usedCells, type NotebookProps } from './notebook
  * - 한 칸에 두 글자 이상 들어오면 나머지는 다음 칸으로 넘어간다(키보드로 이어 쓸 때).
  * - 빈칸에서 ← 지우기를 누르면 앞 칸으로 가서 지운다.
  */
-export default function TypedNotebook({ value, onChange, rows, label }: NotebookProps) {
+export default function TypedNotebook({ value, onChange, rows, label, cellSize }: NotebookProps) {
   const max = rows * COLS
   const [cells, setCells] = useState(() => toCells(value, max))
   const refs = useRef<(HTMLInputElement | null)[]>([])
@@ -85,7 +93,8 @@ export default function TypedNotebook({ value, onChange, rows, label }: Notebook
       <div
         role="group"
         aria-label={label}
-        className="grid w-fit grid-cols-[repeat(10,1cm)] border-t-2 border-l-2 border-emerald-700/60 bg-white"
+        style={gridStyle(cellSize)}
+        className="grid w-fit border-t-2 border-l-2 border-emerald-700/60 bg-white"
       >
         {cells.map((c, i) => (
           <input
@@ -94,6 +103,7 @@ export default function TypedNotebook({ value, onChange, rows, label }: Notebook
               refs.current[i] = el
             }}
             aria-label={`${label} ${i + 1}번째 칸`}
+            style={cellStyle(cellSize)}
             value={c}
             onChange={(e) => handleChange(i, e.target.value)}
             onCompositionStart={() => {
@@ -108,7 +118,7 @@ export default function TypedNotebook({ value, onChange, rows, label }: Notebook
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="focus:bg-brand/10 size-[1cm] min-w-0 rounded-none border-r-2 border-b-2 border-emerald-700/60 bg-transparent p-0 text-center text-2xl caret-transparent outline-none"
+            className="focus:bg-brand/10 min-w-0 rounded-none border-r-2 border-b-2 border-emerald-700/60 bg-transparent p-0 text-center caret-transparent outline-none"
           />
         ))}
       </div>
