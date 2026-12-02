@@ -222,7 +222,9 @@ export default function DiaryWriter({
                 <span className="rounded-full bg-white/50 p-1.5">
                   <Face color={c} size={64} />
                 </span>
-                <span className="text-lg font-semibold text-slate-900">{MOODS[c].hint}</span>
+                <span className="text-lg font-semibold whitespace-pre-line text-slate-900">
+                  {MOODS[c].hint}
+                </span>
               </button>
             ))}
           </div>

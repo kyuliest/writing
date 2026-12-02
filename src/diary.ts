@@ -82,6 +82,7 @@ export type MoodWord = {
 
 export type Mood = {
   name: string
+  /** 마음 색 버튼 설명. 「\n」에서 줄을 바꾼다. */
   hint: string
   /** Tailwind class. 클래스 이름을 이어 붙여 만들면 Tailwind가 찾지 못해서 통째로 적는다. */
   bg: string
@@ -96,7 +97,7 @@ export const MOOD_ORDER: MoodColor[] = ['red', 'yellow', 'blue', 'green']
 export const MOODS: Record<MoodColor, Mood> = {
   red: {
     name: '빨강',
-    hint: '긴장되거나 가슴이 두근거려요',
+    hint: '긴장되거나\n가슴이 두근거려요',
     bg: 'bg-mood-red',
     soft: 'bg-mood-red-soft',
     words: [
@@ -113,7 +114,7 @@ export const MOODS: Record<MoodColor, Mood> = {
   },
   yellow: {
     name: '노랑',
-    hint: '힘이 나고 기분이 좋아져요',
+    hint: '힘이 나고\n기분이 좋아져요',
     bg: 'bg-mood-yellow',
     soft: 'bg-mood-yellow-soft',
     words: [
@@ -130,7 +131,7 @@ export const MOODS: Record<MoodColor, Mood> = {
   },
   blue: {
     name: '파랑',
-    hint: '기운이 빠지고 걱정이 돼요',
+    hint: '기운이 빠지고\n걱정이 돼요',
     bg: 'bg-mood-blue',
     soft: 'bg-mood-blue-soft',
     words: [
@@ -147,7 +148,7 @@ export const MOODS: Record<MoodColor, Mood> = {
   },
   green: {
     name: '초록',
-    hint: '편안하고 마음이 따뜻해요',
+    hint: '편안하고\n마음이 따뜻해요',
     bg: 'bg-mood-green',
     soft: 'bg-mood-green-soft',
     words: [
