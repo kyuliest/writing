@@ -58,7 +58,10 @@ export default function NotebookInput(props: Omit<NotebookProps, 'cellSize'>) {
   }
 
   return (
-    <div ref={boxRef} className="flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center">
+    <div
+      ref={boxRef}
+      className="flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center self-stretch"
+    >
       <div className="flex w-fit flex-col gap-1">
         {mode === 'hand' ? (
           <HandNotebook {...props} cellSize={cellSize} />

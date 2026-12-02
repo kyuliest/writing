@@ -329,6 +329,7 @@ const COLS_BY_COUNT: Record<number, string> = {
   3: 'grid-cols-3',
   4: 'grid-cols-4',
   9: 'grid-cols-5',
+  10: 'grid-cols-5',
 }
 
 /** 「지금까지 쓴 글」에 두 줄로 보여 줄 수 있는 글자 수 */
@@ -347,7 +348,7 @@ function ChoiceGrid({
   compact?: boolean
 }) {
   return (
-    // 가로 화면 기준: 3개·4개는 한 줄, 9개는 5개씩 두 줄.
+    // 가로 화면 기준: 3개·4개는 한 줄, 9·10개는 5개씩 두 줄.
     <div className={`grid gap-3 ${COLS_BY_COUNT[list.length] ?? 'grid-cols-3'}`}>
       {list.map((c) => (
         <button
@@ -386,9 +387,9 @@ function WriteInChoice({
     <div className="flex min-h-0 flex-1 flex-col justify-center gap-4">
       <ChoiceGrid list={list} selected={selected} onPick={onPick} compact={!!ask} />
       {ask && (
-        // 가로 화면에서는 안내와 공책을 한 줄에 놓아 세로 공간을 아낀다.
-        <div className="flex min-h-0 flex-1 gap-6">
-          <p className="shrink-0 pt-1 text-2xl font-semibold">{ask}</p>
+        // 안내는 위에, 공책은 그 아래 가운데에 놓는다.
+        <div className="flex min-h-0 flex-1 flex-col items-center gap-2">
+          <p className="shrink-0 text-center text-2xl font-semibold">{ask}</p>
           <NotebookInput label={ask} rows={1} value={text} onChange={onText} />
         </div>
       )}

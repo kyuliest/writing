@@ -34,6 +34,7 @@ export const WHERE: Choice[] = [
   { id: 'hallway', label: '복도', phrase: '복도에서', icon: '🚶' },
   { id: 'restroom', label: '화장실', phrase: '화장실에서', icon: '🚻' },
   { id: 'cafeteria', label: '급식실', phrase: '급식실에서', icon: '🍱' },
+  { id: 'nurse', label: '보건실', phrase: '보건실에서', icon: '🩹' },
   { id: 'library', label: '도서관', phrase: '도서관에서', icon: '📖' },
   { id: 'welfare', label: '복지실', phrase: '복지실에서', icon: '🧸' },
   { id: 'gym', label: '체육관', phrase: '체육관에서', icon: '🏀' },
