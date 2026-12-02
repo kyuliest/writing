@@ -33,7 +33,7 @@ export default function ClassCodeGate({ notice, onSaved }: Props) {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-6 p-6">
+    <main className="mx-auto flex h-full max-w-xl flex-col justify-center gap-6 p-6">
       <header>
         <h1 className="text-3xl font-bold">반 코드 넣기</h1>
         <p className="mt-3 text-xl text-slate-600">

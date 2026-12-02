@@ -47,7 +47,7 @@ export default function CalendarView({
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 p-6 landscape:max-w-5xl landscape:gap-3 landscape:p-4">
+    <main className="mx-auto flex h-full max-w-5xl flex-col justify-center gap-3 px-8 py-4">
       <header className="flex items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">{number}번 마음 달력</h1>
         <button
@@ -59,8 +59,8 @@ export default function CalendarView({
         </button>
       </header>
 
-      <section className="rounded-3xl bg-white p-5 shadow-sm landscape:px-5 landscape:py-3">
-        <div className="mb-4 flex items-center justify-center gap-6 landscape:mb-1">
+      <section className="rounded-3xl bg-white px-6 py-3 shadow-sm">
+        <div className="mb-1 flex items-center justify-center gap-6">
           <button
             type="button"
             onClick={() => moveMonth(-1)}
@@ -83,7 +83,7 @@ export default function CalendarView({
           </button>
         </div>
 
-        <div className="grid grid-cols-7 gap-y-3 text-center landscape:gap-y-1">
+        <div className="grid grid-cols-7 gap-y-1 text-center">
           {WEEKDAYS.map((w, i) => (
             <div
               key={w}
@@ -105,7 +105,7 @@ export default function CalendarView({
                 disabled={isFuture || loadState !== 'ready'}
                 onClick={() => openDay(date)}
                 aria-label={`${koreanDate(date)}${entry ? `, ${entry.word}` : ', 아직 안 씀'}`}
-                className="flex flex-col items-center gap-1 rounded-2xl py-1 hover:bg-slate-50 disabled:opacity-30 landscape:flex-row landscape:justify-center landscape:gap-2"
+                className="flex items-center justify-center gap-2 rounded-2xl py-1 hover:bg-slate-50 disabled:opacity-30"
               >
                 {entry ? (
                   <Face color={entry.color} size={52} />

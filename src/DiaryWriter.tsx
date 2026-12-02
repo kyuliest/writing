@@ -138,7 +138,7 @@ export default function DiaryWriter({
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 p-6 landscape:max-w-6xl landscape:gap-3 landscape:p-4">
+    <main className="mx-auto flex h-full max-w-6xl flex-col gap-3 px-10 py-5">
       <header className="flex items-center justify-between gap-4">
         <div>
           <p className="text-lg text-slate-500">{number}번</p>
@@ -164,7 +164,7 @@ export default function DiaryWriter({
 
       <h2 className="text-3xl font-bold">{QUESTIONS[step]}</h2>
 
-      <section className="flex-1">
+      <section className="flex min-h-0 flex-1 flex-col justify-center">
         {step === 'when' && (
           <ChoiceGrid list={WHEN} selected={draft.when} onPick={(id) => pick('when', id)} />
         )}
@@ -206,7 +206,7 @@ export default function DiaryWriter({
         )}
 
         {step === 'color' && (
-          <div className="grid grid-cols-2 gap-4 landscape:grid-cols-4">
+          <div className="grid grid-cols-4 gap-4">
             {MOOD_ORDER.map((c) => (
               <button
                 key={c}
@@ -229,7 +229,7 @@ export default function DiaryWriter({
 
         {step === 'word' && draft.color && (
           <div className={`rounded-3xl p-5 ${MOODS[draft.color].soft}`}>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 landscape:grid-cols-6">
+            <div className="grid grid-cols-6 gap-4">
               {MOODS[draft.color].words.map((w) => (
                 <button
                   key={w.word}
@@ -250,7 +250,7 @@ export default function DiaryWriter({
 
         {step === 'why' && (
           // 「~해서 ○○했다」로 이어지도록, 아이는 앞부분만 쓰고 감정 말은 뒤에 붙여 보여 준다.
-          <div className="flex flex-col gap-3">
+          <div className="mx-auto flex w-fit flex-col gap-3">
             <p className="text-xl text-slate-500">예: 줄넘기를 열 번 넘어서</p>
             <NotebookInput
               label="왜 그런 마음이 들었는지 쓰는 칸"
@@ -323,9 +323,9 @@ export default function DiaryWriter({
 
 /** 그림 버튼 수에 따른 한 줄 개수. Tailwind가 찾을 수 있게 클래스 이름을 통째로 적는다. */
 const COLS_BY_COUNT: Record<number, string> = {
-  3: 'sm:grid-cols-3',
-  4: 'landscape:grid-cols-4',
-  9: 'sm:grid-cols-3 landscape:grid-cols-5',
+  3: 'grid-cols-3',
+  4: 'grid-cols-4',
+  9: 'grid-cols-5',
 }
 
 function ChoiceGrid({
@@ -338,17 +338,17 @@ function ChoiceGrid({
   onPick: (id: string) => void
 }) {
   return (
-    // 세로 화면: 4개면 2×2, 그 밖에는 3개씩. 가로 화면: 4개는 한 줄, 9개는 5개씩 두 줄.
-    <div className={`grid grid-cols-2 gap-4 ${COLS_BY_COUNT[list.length] ?? 'sm:grid-cols-3'}`}>
+    // 가로 화면 기준: 3개·4개는 한 줄, 9개는 5개씩 두 줄.
+    <div className={`grid gap-4 ${COLS_BY_COUNT[list.length] ?? 'grid-cols-3'}`}>
       {list.map((c) => (
         <button
           key={c.id}
           type="button"
           onClick={() => onPick(c.id)}
           aria-pressed={selected === c.id}
-          className={`flex flex-col items-center gap-2 rounded-3xl border-2 bg-white px-4 py-6 shadow-sm landscape:py-3 ${selected === c.id ? 'border-brand ring-brand/40 ring-4' : 'border-slate-200'}`}
+          className={`flex flex-col items-center gap-2 rounded-3xl border-2 bg-white px-4 py-3 shadow-sm ${selected === c.id ? 'border-brand ring-brand/40 ring-4' : 'border-slate-200'}`}
         >
-          <span className="text-6xl landscape:text-5xl" aria-hidden="true">
+          <span className="text-5xl" aria-hidden="true">
             {c.icon}
           </span>
           <span className="text-2xl font-bold">{c.label}</span>
@@ -378,8 +378,8 @@ function WriteInChoice({
       <ChoiceGrid list={list} selected={selected} onPick={onPick} />
       {ask && (
         // 가로 화면에서는 안내와 공책을 한 줄에 놓아 세로 공간을 아낀다.
-        <div className="flex flex-col gap-3 landscape:flex-row landscape:items-start landscape:gap-6">
-          <p className="text-2xl font-semibold landscape:shrink-0 landscape:pt-1">{ask}</p>
+        <div className="flex items-start justify-center gap-6">
+          <p className="shrink-0 pt-1 text-2xl font-semibold">{ask}</p>
           <NotebookInput label={ask} rows={1} value={text} onChange={onText} />
         </div>
       )}
