@@ -158,7 +158,7 @@ export const MOODS: Record<MoodColor, Mood> = {
       { word: '감사하다', past: '감사했다', alone: '정말 감사했다' },
       { word: '흐뭇하다', past: '흐뭇했다', alone: '마음이 흐뭇했다' },
       { word: '평화롭다', past: '마음이 평화로웠다', alone: '마음이 평화로웠다' },
-      { word: '안도하다', past: '마음이 놓였다', alone: '휴, 마음이 놓였다' },
+      { word: '안도하다', past: '마음이 놓였다', alone: '마음이 놓였다' },
     ],
   },
 }
