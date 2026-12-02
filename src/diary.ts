@@ -73,8 +73,10 @@ export type MoodColor = 'red' | 'yellow' | 'blue' | 'green'
 
 export type MoodWord = {
   word: string
-  /** 「정말 ○○.」 문장에 들어갈 지난 일 모양 */
+  /** 아이가 쓴 까닭 뒤에 붙는 말. 예: (열 번 넘어서) 「기뻤다」 */
   past: string
+  /** 까닭을 건너뛰었을 때 홀로 쓰는 말. 예: 「정말 기뻤다」, 「마음이 차분했다」 */
+  alone: string
 }
 
 export type Mood = {
@@ -97,15 +99,15 @@ export const MOODS: Record<MoodColor, Mood> = {
     bg: 'bg-mood-red',
     soft: 'bg-mood-red-soft',
     words: [
-      { word: '분노하다', past: '분노했다' },
-      { word: '스트레스 받다', past: '스트레스를 받았다' },
-      { word: '신경질이 나다', past: '신경질이 났다' },
-      { word: '겁나다', past: '겁났다' },
-      { word: '화나다', past: '화났다' },
-      { word: '밉다', past: '미웠다' },
-      { word: '걱정하다', past: '걱정했다' },
-      { word: '짜증이 나다', past: '짜증이 났다' },
-      { word: '불안하다', past: '불안했다' },
+      { word: '분노하다', past: '분노했다', alone: '정말 분노했다' },
+      { word: '스트레스 받다', past: '스트레스를 받았다', alone: '스트레스를 많이 받았다' },
+      { word: '신경질이 나다', past: '신경질이 났다', alone: '자꾸 신경질이 났다' },
+      { word: '겁나다', past: '겁이 났다', alone: '정말 겁이 났다' },
+      { word: '화나다', past: '화가 났다', alone: '정말 화가 났다' },
+      { word: '밉다', past: '미운 마음이 들었다', alone: '미운 마음이 들었다' },
+      { word: '걱정하다', past: '걱정이 되었다', alone: '정말 걱정이 되었다' },
+      { word: '짜증이 나다', past: '짜증이 났다', alone: '정말 짜증이 났다' },
+      { word: '불안하다', past: '마음이 불안했다', alone: '마음이 불안했다' },
     ],
   },
   yellow: {
@@ -114,15 +116,15 @@ export const MOODS: Record<MoodColor, Mood> = {
     bg: 'bg-mood-yellow',
     soft: 'bg-mood-yellow-soft',
     words: [
-      { word: '들뜨다', past: '들떴다' },
-      { word: '신나다', past: '신났다' },
-      { word: '벅차오르다', past: '벅차올랐다' },
-      { word: '용감하다', past: '용감했다' },
-      { word: '기쁘다', past: '기뻤다' },
-      { word: '감격하다', past: '감격했다' },
-      { word: '자랑스럽다', past: '자랑스러웠다' },
-      { word: '재미있다', past: '재미있었다' },
-      { word: '행복하다', past: '행복했다' },
+      { word: '들뜨다', past: '마음이 들떴다', alone: '마음이 들떴다' },
+      { word: '신나다', past: '신났다', alone: '정말 신났다' },
+      { word: '벅차오르다', past: '가슴이 벅차올랐다', alone: '가슴이 벅차올랐다' },
+      { word: '용감하다', past: '용감한 마음이 들었다', alone: '용감한 마음이 들었다' },
+      { word: '기쁘다', past: '기뻤다', alone: '정말 기뻤다' },
+      { word: '감격하다', past: '감격했다', alone: '정말 감격했다' },
+      { word: '자랑스럽다', past: '내가 자랑스러웠다', alone: '내가 정말 자랑스러웠다' },
+      { word: '재미있다', past: '재미있었다', alone: '정말 재미있었다' },
+      { word: '행복하다', past: '행복했다', alone: '정말 행복했다' },
     ],
   },
   blue: {
@@ -131,15 +133,15 @@ export const MOODS: Record<MoodColor, Mood> = {
     bg: 'bg-mood-blue',
     soft: 'bg-mood-blue-soft',
     words: [
-      { word: '서운하다', past: '서운했다' },
-      { word: '부럽다', past: '부러웠다' },
-      { word: '지루하다', past: '지루했다' },
-      { word: '외롭다', past: '외로웠다' },
-      { word: '슬프다', past: '슬펐다' },
-      { word: '지치다', past: '지쳤다' },
-      { word: '절망하다', past: '절망했다' },
-      { word: '우울하다', past: '우울했다' },
-      { word: '기운 빠지다', past: '기운이 빠졌다' },
+      { word: '서운하다', past: '서운했다', alone: '마음이 서운했다' },
+      { word: '부럽다', past: '부러웠다', alone: '정말 부러웠다' },
+      { word: '지루하다', past: '지루했다', alone: '정말 지루했다' },
+      { word: '외롭다', past: '외로웠다', alone: '마음이 외로웠다' },
+      { word: '슬프다', past: '슬펐다', alone: '정말 슬펐다' },
+      { word: '지치다', past: '지쳤다', alone: '많이 지쳤다' },
+      { word: '절망하다', past: '절망했다', alone: '너무 절망했다' },
+      { word: '우울하다', past: '마음이 우울했다', alone: '마음이 우울했다' },
+      { word: '기운 빠지다', past: '기운이 빠졌다', alone: '기운이 쭉 빠졌다' },
     ],
   },
   green: {
@@ -148,15 +150,15 @@ export const MOODS: Record<MoodColor, Mood> = {
     bg: 'bg-mood-green',
     soft: 'bg-mood-green-soft',
     words: [
-      { word: '미안하다', past: '미안했다' },
-      { word: '만족하다', past: '만족했다' },
-      { word: '사랑하다', past: '사랑했다' },
-      { word: '차분하다', past: '차분했다' },
-      { word: '편안하다', past: '편안했다' },
-      { word: '감사하다', past: '감사했다' },
-      { word: '흐뭇하다', past: '흐뭇했다' },
-      { word: '평화롭다', past: '평화로웠다' },
-      { word: '안도하다', past: '안도했다' },
+      { word: '미안하다', past: '미안했다', alone: '정말 미안했다' },
+      { word: '만족하다', past: '만족스러웠다', alone: '정말 만족스러웠다' },
+      { word: '사랑하다', past: '사랑하는 마음이 들었다', alone: '사랑하는 마음이 가득했다' },
+      { word: '차분하다', past: '마음이 차분해졌다', alone: '마음이 차분했다' },
+      { word: '편안하다', past: '마음이 편안했다', alone: '마음이 편안했다' },
+      { word: '감사하다', past: '감사했다', alone: '정말 감사했다' },
+      { word: '흐뭇하다', past: '흐뭇했다', alone: '마음이 흐뭇했다' },
+      { word: '평화롭다', past: '마음이 평화로웠다', alone: '마음이 평화로웠다' },
+      { word: '안도하다', past: '마음이 놓였다', alone: '휴, 마음이 놓였다' },
     ],
   },
 }
@@ -207,9 +209,10 @@ export function choiceDone(list: Choice[], id: string | undefined, text: string)
   return !findChoice(list, id)?.ask || text.trim().length > 0
 }
 
-function findPast(color?: MoodColor, word?: string) {
-  if (!color || !word) return ''
-  return MOODS[color].words.find((w) => w.word === word)?.past ?? ''
+/** 고른 감정 낱말의 문장 끝 모양 */
+export function findMoodWord(color?: MoodColor, word?: string) {
+  if (!color || !word) return undefined
+  return MOODS[color].words.find((w) => w.word === word)
 }
 
 function closeSentence(text: string) {
@@ -220,9 +223,9 @@ function closeSentence(text: string) {
 
 /**
  * 아이가 쓴 글은 그대로 두고, 고른 것에 맞춰 조사와 감정 문장만 덧붙인다.
- * [언제] [어디서] [누구와] [무슨 일]. [또 기억에 남는 일]. [까닭] [감정 과거형].
- * 예: 쉬는 시간에 운동장에서 친구랑 줄넘기를 했다. 친구가 박수를 쳐 줬다. 열 번 넘어서 뿌듯했다.
- * 까닭을 건너뛰면 「정말 뿌듯했다.」로 맺는다.
+ * [언제] [어디서] [누구와] [무슨 일]. [또 기억에 남는 일]. [까닭] [감정 past].
+ * 예: 쉬는 시간에 운동장에서 친구랑 줄넘기를 했다. 친구가 박수를 쳐 줬다. 열 번 넘어서 기뻤다.
+ * 까닭을 건너뛰면 낱말마다 정한 alone 모양으로 맺는다(「정말 기뻤다.」, 「마음이 차분했다.」).
  */
 export function buildSentence(d: Draft) {
   const place =
@@ -231,8 +234,8 @@ export function buildSentence(d: Draft) {
   const head = [findChoice(WHEN, d.when)?.phrase, place, company].filter(Boolean).join(' ')
   const first = closeSentence([head, d.what.trim()].filter(Boolean).join(' '))
   const more = closeSentence(d.more)
-  const past = findPast(d.color, d.word)
+  const mood = findMoodWord(d.color, d.word)
   const why = d.why.trim().replace(/[.!?]$/, '')
-  const feel = !past ? '' : why ? `${why} ${past}.` : `정말 ${past}.`
+  const feel = !mood ? '' : why ? `${why} ${mood.past}.` : `${mood.alone}.`
   return [first, more, feel].filter(Boolean).join(' ')
 }

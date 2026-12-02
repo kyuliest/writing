@@ -9,6 +9,7 @@ import {
   WHO,
   buildSentence,
   choiceDone,
+  findMoodWord,
   findChoice,
   type Choice,
   type Draft,
@@ -114,7 +115,7 @@ export default function DiaryWriter({
   /** 「또 기억에 남는 일」과 「까닭」은 비워 두면 건너뛸 수 있다. */
   const canSkip = (step === 'more' && !draft.more.trim()) || (step === 'why' && !draft.why.trim())
 
-  const past = draft.color && MOODS[draft.color].words.find((w) => w.word === draft.word)?.past
+  const past = findMoodWord(draft.color, draft.word)?.past
 
   function finish() {
     if (!draft.when || !draft.where || !draft.who || !draft.color || !draft.word) return
