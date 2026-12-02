@@ -202,3 +202,6 @@ revoke all on function public.save_entry(text, int, text, jsonb) from public, an
 grant execute on function public.check_pin(text, int, text) to anon;
 grant execute on function public.list_entries(text, int, text) to anon;
 grant execute on function public.save_entry(text, int, text, jsonb) to anon;
+
+-- Supabase가 바뀐 표와 함수를 바로 알아보게 한다.
+notify pgrst, 'reload schema';
