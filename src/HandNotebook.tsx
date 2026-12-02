@@ -86,11 +86,11 @@ export default function HandNotebook({ value, onChange, rows, label }: NotebookP
   const selectedChar = selected === null ? '' : cells[selected]
 
   return (
-    <div className="w-full">
+    <div className="w-fit max-w-full">
       <div
         role="group"
         aria-label={label}
-        className="grid touch-none grid-cols-10 border-t-2 border-l-2 border-emerald-700/60 bg-white select-none"
+        className="grid w-fit touch-none grid-cols-[repeat(10,1cm)] border-t-2 border-l-2 border-emerald-700/60 bg-white select-none"
       >
         {cells.map((c, i) => (
           <HandCell
@@ -249,12 +249,12 @@ function HandCell({ char, label, reading, selected, clearSignal, onStart, onInk 
 
   return (
     <div
-      className={`relative aspect-square border-r-2 border-b-2 border-emerald-700/60 ${selected ? 'bg-brand/10' : ''}`}
+      className={`relative size-[1cm] border-r-2 border-b-2 border-emerald-700/60 ${selected ? 'bg-brand/10' : ''}`}
     >
       {!hasInk && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 grid place-items-center text-3xl sm:text-4xl"
+          className="pointer-events-none absolute inset-0 grid place-items-center text-2xl"
         >
           {char}
         </span>

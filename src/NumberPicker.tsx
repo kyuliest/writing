@@ -4,12 +4,12 @@ import { CLASS_SIZE } from './diary.ts'
 export default function NumberPicker({ onPick }: { onPick: (n: number) => void }) {
   const numbers = Array.from({ length: CLASS_SIZE }, (_, i) => i + 1)
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center gap-8 p-6">
-      <header className="pt-6 text-center">
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center gap-8 p-6 landscape:max-w-6xl landscape:gap-6 landscape:p-4">
+      <header className="pt-6 text-center landscape:pt-2">
         <h1 className="text-4xl font-bold">겪은 일 쓰기</h1>
         <p className="mt-3 text-2xl text-slate-600">내 번호를 눌러 주세요.</p>
       </header>
-      <div className="grid w-full grid-cols-4 gap-4 sm:grid-cols-5">
+      <div className="grid w-full grid-cols-4 gap-4 sm:grid-cols-5 landscape:grid-cols-10">
         {numbers.map((n) => (
           <button
             key={n}

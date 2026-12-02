@@ -31,7 +31,7 @@ export default function NotebookInput(props: NotebookProps) {
   }
 
   return (
-    <div className="flex w-full flex-col gap-1">
+    <div className="flex w-fit max-w-full flex-col gap-1">
       {mode === 'hand' ? <HandNotebook {...props} /> : <TypedNotebook {...props} />}
       <button
         type="button"

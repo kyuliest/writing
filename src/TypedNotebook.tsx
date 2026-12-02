@@ -81,11 +81,11 @@ export default function TypedNotebook({ value, onChange, rows, label }: Notebook
   }
 
   return (
-    <div className="w-full">
+    <div className="w-fit max-w-full">
       <div
         role="group"
         aria-label={label}
-        className="grid grid-cols-10 border-t-2 border-l-2 border-emerald-700/60 bg-white"
+        className="grid w-fit grid-cols-[repeat(10,1cm)] border-t-2 border-l-2 border-emerald-700/60 bg-white"
       >
         {cells.map((c, i) => (
           <input
@@ -108,7 +108,7 @@ export default function TypedNotebook({ value, onChange, rows, label }: Notebook
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="focus:bg-brand/10 aspect-square w-full min-w-0 rounded-none border-r-2 border-b-2 border-emerald-700/60 bg-transparent p-0 text-center text-3xl caret-transparent outline-none sm:text-4xl"
+            className="focus:bg-brand/10 size-[1cm] min-w-0 rounded-none border-r-2 border-b-2 border-emerald-700/60 bg-transparent p-0 text-center text-2xl caret-transparent outline-none"
           />
         ))}
       </div>
