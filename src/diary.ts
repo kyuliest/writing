@@ -21,7 +21,7 @@ function hasBatchim(text: string) {
 }
 
 export const WHEN: Choice[] = [
-  { id: 'morning-activity', label: '아침 활동', phrase: '아침 활동 시간에', icon: '🌅' },
+  { id: 'morning-activity', label: '아침 활동 시간', phrase: '아침 활동 시간에', icon: '🌅' },
   { id: 'class', label: '수업 시간', phrase: '수업 시간에', icon: '📚' },
   { id: 'break', label: '쉬는 시간', phrase: '쉬는 시간에', icon: '🔔' },
   { id: 'lunch', label: '점심시간', phrase: '점심시간에', icon: '🍚' },
